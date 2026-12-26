@@ -1,0 +1,10 @@
+{
+  "name": "drift-regatta",
+  "version": "1.0.0",
+  "description": "An offline puzzle about wind, crossing routes and a fleet of little sailboats.",
+  "license": "MIT",
+  "main": "src/sea.js",
+  "scripts": {"test":"node --test tests/sea.test.cjs","portable":"node tools/inline.cjs"},
+  "files": ["src/", "index.html", "docs/", "tools/", "README.zh-CN.md"],
+  "engines": {"node": ">=20"}
+}

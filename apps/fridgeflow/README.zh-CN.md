@@ -1,0 +1,58 @@
+<img src="./docs/duyu-cover.webp" width="100%" alt="食材排序">
+
+# FridgeFlow（冰箱流）
+
+[English](README.md)　·　**[运行](#start-here)**　·　[合集源码 ZIP](https://github.com/duyuuu2159/duyu-offline/archive/refs/heads/main.zip)　·　[项目目录](https://github.com/duyuuu2159/duyuuu2159/blob/main/PROJECTS.zh-CN.md)
+
+在合集的 **apps/fridgeflow/** 目录中运行下文命令。
+
+**一款轻量食材排序游戏：把日期线索变成实用的“优先使用”清单。**
+
+FridgeFlow 是离线优先的静态网页应用。录入食材和包装日期后，把打乱的卡片放进简单的时间区间；完成后得到优先清单，以及根据现有食材匹配的快速餐点灵感。
+
+<a name="start-here"></a>
+
+## 运行
+
+**离线单文件。** 在项目目录执行 `node tools/inline.cjs`，双击新生成的 `dist/fridgeflow.html` 即可。也可指定新路径，如 `node tools/inline.cjs 便携版.html`。已有文件不会被覆盖。地址栏加 `?lang=zh-CN` 可以临时指定中文。移动 HTML 前请先导出 JSON，食材数据不会打包进页面。
+
+复制优先清单或餐点灵感时，如果系统不允许访问剪贴板，会弹出已选中的文本，可手动复制。关闭弹窗就会清空文本框，不会删除食材。
+
+无需安装、账号、API 密钥、构建步骤或第三方运行时依赖：
+
+```sh
+python -m http.server 4173
+```
+
+打开 `http://localhost:4173`。Service Worker 需要本地 HTTP 服务；不启用离线缓存时也可直接打开静态页面。
+
+页面会按浏览器语言显示简体中文或英文；右上角可随时切换。语言偏好只保存在本机，不会写入食材备份。
+
+## 使用
+
+1. 先试用内置样例，也可以录入自己的食材和日期。
+2. 选中食材卡片，再选择“优先使用 / 本周内 / 稍后 / 检查日期”。拖放是可选操作；按钮支持键盘和触屏。
+3. 查看排序结果、匹配的餐点灵感，并把已用完的食材标记为“已使用”。
+4. 随时导出 JSON 备份。食材数据仅保存在当前浏览器中，只有手动导出时才会离开本地。
+
+日期分区只是提醒，不是食品安全判断。请遵守包装标签和可信的本地食品安全建议；不要依赖本应用判断食物是否安全。
+
+## 隐私与范围
+
+- 食材清单保存在本机 `localStorage`；首次成功加载后可离线使用。
+- 语言切换偏好也只保存在本机；切换语言不会更改食材名称或导出的备份格式。
+- 无分析统计、登录、第三方网络请求、追踪像素或远程字体。
+- 餐点内容是轻量灵感，不是经过验证的完整食谱；精确用量与做法请参考可靠食谱。
+- 不会扫描包装或检查食物；日期由用户录入。
+
+## 开发
+
+```sh
+npm test
+```
+
+测试只使用 Node 内置测试运行器，无需安装 npm 依赖。MIT 许可，详见 [LICENSE](LICENSE)。
+
+---
+
+接着逛　·　[RecallPier](https://github.com/duyuuu2159/duyu-offline/tree/main/apps/recallpier) — 间隔复习　·　[26 款中文离线工具与游戏](https://github.com/duyuuu2159/duyuuu2159/blob/main/README.zh-CN.md#offline)

@@ -1,0 +1,16 @@
+{
+  "name": "springyard",
+  "version": "1.0.0",
+  "description": "Offline bilingual spring motion editor with portable SVG and CSS playback",
+  "license": "MIT",
+  "author": "Springyard contributors",
+  "private": true,
+  "main": "src/core.js",
+  "files": ["index.html", "src", "tools", "tests", "docs", "examples", "README.zh-CN.md"],
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test tests/core.test.cjs tests/export.test.cjs tests/inline.test.cjs",
+    "test:browser": "node tests/browser.cjs",
+    "inline": "node tools/inline.cjs"
+  }
+}

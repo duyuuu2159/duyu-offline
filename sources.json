@@ -1,0 +1,158 @@
+{
+  "branchglass": {
+    "path": "duyu-offline/apps/branchglass",
+    "repo": "https://github.com/duyuuu2159/branchglass",
+    "base": "c2ec24f5d7c814a5f8f3c6188b18566b289136ca",
+    "commit": "https://github.com/duyuuu2159/branchglass/commit/c2ec24f5d7c814a5f8f3c6188b18566b289136ca"
+  },
+  "chordharbor": {
+    "path": "duyu-offline/apps/chordharbor",
+    "repo": "https://github.com/duyuuu2159/chordharbor",
+    "base": "6fc77f3312c326a9f78f8cfea985f9fb2cf59101",
+    "commit": "https://github.com/duyuuu2159/chordharbor/commit/6fc77f3312c326a9f78f8cfea985f9fb2cf59101"
+  },
+  "cuebreeze": {
+    "path": "duyu-offline/apps/cuebreeze",
+    "repo": "https://github.com/duyuuu2159/cuebreeze",
+    "base": "5b336909e30cff8c467e0c204d9bafec0958c438",
+    "commit": "https://github.com/duyuuu2159/cuebreeze/commit/5b336909e30cff8c467e0c204d9bafec0958c438"
+  },
+  "driftregatta": {
+    "path": "duyu-offline/apps/driftregatta",
+    "repo": "https://github.com/duyuuu2159/driftregatta",
+    "base": "5c35331bf8c408a7818da80caba97eaf03a41c61",
+    "commit": "https://github.com/duyuuu2159/driftregatta/commit/5c35331bf8c408a7818da80caba97eaf03a41c61"
+  },
+  "flowatlas": {
+    "path": "duyu-offline/apps/flowatlas",
+    "repo": "https://github.com/duyuuu2159/flowatlas",
+    "base": "045b5dea037aed95c8554cc85254cda7015b9b03",
+    "commit": "https://github.com/duyuuu2159/flowatlas/commit/045b5dea037aed95c8554cc85254cda7015b9b03"
+  },
+  "foldcrate": {
+    "path": "duyu-offline/apps/foldcrate",
+    "repo": "https://github.com/duyuuu2159/foldcrate",
+    "base": "3b094202e8a54d2bed1154a5f0c45323bff01cb6",
+    "commit": "https://github.com/duyuuu2159/foldcrate/commit/3b094202e8a54d2bed1154a5f0c45323bff01cb6"
+  },
+  "foliofold": {
+    "path": "duyu-offline/apps/foliofold",
+    "repo": "https://github.com/duyuuu2159/foliofold",
+    "base": "47ead8169220bdfc2ef8c7262e65d776f5bd0cce",
+    "commit": "https://github.com/duyuuu2159/foliofold/commit/47ead8169220bdfc2ef8c7262e65d776f5bd0cce"
+  },
+  "frameport": {
+    "path": "duyu-offline/apps/frameport",
+    "repo": "https://github.com/duyuuu2159/frameport",
+    "base": "0473a6adcfab248398880b90028f62731818cd6f",
+    "commit": "https://github.com/duyuuu2159/frameport/commit/0473a6adcfab248398880b90028f62731818cd6f"
+  },
+  "fridgeflow": {
+    "path": "duyu-offline/apps/fridgeflow",
+    "repo": "https://github.com/duyuuu2159/fridgeflow",
+    "base": "1b6c4a213c538a4da793b4d0415210d07c380bfa",
+    "commit": "https://github.com/duyuuu2159/fridgeflow/commit/1b6c4a213c538a4da793b4d0415210d07c380bfa"
+  },
+  "gridglyph": {
+    "path": "duyu-offline/apps/gridglyph",
+    "repo": "https://github.com/duyuuu2159/gridglyph",
+    "base": "b1d06dda63997540dd46ed9d64f32a7c7a4ee2e9",
+    "commit": "https://github.com/duyuuu2159/gridglyph/commit/b1d06dda63997540dd46ed9d64f32a7c7a4ee2e9"
+  },
+  "inkmotion": {
+    "path": "duyu-offline/apps/inkmotion",
+    "repo": "https://github.com/duyuuu2159/inkmotion",
+    "base": "d362b54c3291f2f9c0532c786ccd6ac7b0a0616d",
+    "commit": "https://github.com/duyuuu2159/inkmotion/commit/d362b54c3291f2f9c0532c786ccd6ac7b0a0616d"
+  },
+  "lanternloop": {
+    "path": "duyu-offline/apps/lanternloop",
+    "repo": "https://github.com/duyuuu2159/lanternloop",
+    "base": "c36b15cb90c8a3d316b9937219316056707225c3",
+    "commit": "https://github.com/duyuuu2159/lanternloop/commit/c36b15cb90c8a3d316b9937219316056707225c3"
+  },
+  "loomlogic": {
+    "path": "duyu-offline/apps/loomlogic",
+    "repo": "https://github.com/duyuuu2159/loomlogic",
+    "base": "17ebbae751c38afa81adb9be7a2b170b9745d66d",
+    "commit": "https://github.com/duyuuu2159/loomlogic/commit/17ebbae751c38afa81adb9be7a2b170b9745d66d"
+  },
+  "lorerail": {
+    "path": "duyu-offline/apps/lorerail",
+    "repo": "https://github.com/duyuuu2159/lorerail",
+    "base": "ac4f4caba1d7e234bc7c45e38bc460d1a320e7b6",
+    "commit": "https://github.com/duyuuu2159/lorerail/commit/ac4f4caba1d7e234bc7c45e38bc460d1a320e7b6"
+  },
+  "prismpress": {
+    "path": "duyu-offline/apps/prismpress",
+    "repo": "https://github.com/duyuuu2159/prismpress",
+    "base": "20988d55c04ff7f26ad7ad39e984a5c3743b9278",
+    "commit": "https://github.com/duyuuu2159/prismpress/commit/20988d55c04ff7f26ad7ad39e984a5c3743b9278"
+  },
+  "pulseweft": {
+    "path": "duyu-offline/apps/pulseweft",
+    "repo": "https://github.com/duyuuu2159/pulseweft",
+    "base": "31fd2cb852d38c1eac1a6d8f03885f80b710d3e8",
+    "commit": "https://github.com/duyuuu2159/pulseweft/commit/31fd2cb852d38c1eac1a6d8f03885f80b710d3e8"
+  },
+  "recallpier": {
+    "path": "duyu-offline/apps/recallpier",
+    "repo": "https://github.com/duyuuu2159/recallpier",
+    "base": "341ffdc63c243525b8e82b089198aa2fa1ac57d9",
+    "commit": "https://github.com/duyuuu2159/recallpier/commit/341ffdc63c243525b8e82b089198aa2fa1ac57d9"
+  },
+  "reliefmint": {
+    "path": "duyu-offline/apps/reliefmint",
+    "repo": "https://github.com/duyuuu2159/reliefmint",
+    "base": "a1dd710d46885c2ab76c608a46b2a87a81e71e17",
+    "commit": "https://github.com/duyuuu2159/reliefmint/commit/a1dd710d46885c2ab76c608a46b2a87a81e71e17"
+  },
+  "shelfdelta": {
+    "path": "duyu-offline/apps/shelfdelta",
+    "repo": "https://github.com/duyuuu2159/shelfdelta",
+    "base": "0c81ed3e359aebdde73467f0aa9aac50f3a14bb2",
+    "commit": "https://github.com/duyuuu2159/shelfdelta/commit/0c81ed3e359aebdde73467f0aa9aac50f3a14bb2"
+  },
+  "snapfolio": {
+    "path": "duyu-offline/apps/snapfolio",
+    "repo": "https://github.com/duyuuu2159/snapfolio",
+    "base": "dc119ad3701eeb999f71d5ad87c1391c491a0aa8",
+    "commit": "https://github.com/duyuuu2159/snapfolio/commit/dc119ad3701eeb999f71d5ad87c1391c491a0aa8"
+  },
+  "springyard": {
+    "path": "duyu-offline/apps/springyard",
+    "repo": "https://github.com/duyuuu2159/springyard",
+    "base": "20a997750485d71b9b22bdc949c1016b2a2e6c46",
+    "commit": "https://github.com/duyuuu2159/springyard/commit/20a997750485d71b9b22bdc949c1016b2a2e6c46"
+  },
+  "stackgarden": {
+    "path": "duyu-offline/apps/stackgarden",
+    "repo": "https://github.com/duyuuu2159/stackgarden",
+    "base": "bbd532c4feab5e54c3b6ab420dda862144a5d16c",
+    "commit": "https://github.com/duyuuu2159/stackgarden/commit/bbd532c4feab5e54c3b6ab420dda862144a5d16c"
+  },
+  "timbregrove": {
+    "path": "duyu-offline/apps/timbregrove",
+    "repo": "https://github.com/duyuuu2159/timbregrove",
+    "base": "edb26c000172290fddfad72b0f9d17a3f7d4cc56",
+    "commit": "https://github.com/duyuuu2159/timbregrove/commit/edb26c000172290fddfad72b0f9d17a3f7d4cc56"
+  },
+  "topoquilt": {
+    "path": "duyu-offline/apps/topoquilt",
+    "repo": "https://github.com/duyuuu2159/topoquilt",
+    "base": "51e3a9e6da8e8d9d7f563e734e62db203391d70e",
+    "commit": "https://github.com/duyuuu2159/topoquilt/commit/51e3a9e6da8e8d9d7f563e734e62db203391d70e"
+  },
+  "tracklens": {
+    "path": "duyu-offline/apps/tracklens",
+    "repo": "https://github.com/duyuuu2159/tracklens",
+    "base": "3bfe3c0d778f1960ce087a44dae135bddd17eeb6",
+    "commit": "https://github.com/duyuuu2159/tracklens/commit/3bfe3c0d778f1960ce087a44dae135bddd17eeb6"
+  },
+  "weekwheel": {
+    "path": "duyu-offline/apps/weekwheel",
+    "repo": "https://github.com/duyuuu2159/weekwheel",
+    "base": "105347a5df2dd9e1b9ed47c7cf97b5d2d8b7e3d0",
+    "commit": "https://github.com/duyuuu2159/weekwheel/commit/105347a5df2dd9e1b9ed47c7cf97b5d2d8b7e3d0"
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "format": "springyard",
+  "version": 1,
+  "name": "Honey Run",
+  "background": "meadow",
+  "duration": 2400,
+  "loop": "repeat",
+  "tracks": [
+    {
+      "id": "t1",
+      "asset": "bee",
+      "name": "",
+      "visible": true,
+      "delay": 140,
+      "duration": 2090,
+      "stiffness": 165,
+      "damping": 10,
+      "mass": 1,
+      "from": {
+        "x": 148,
+        "y": 299,
+        "rotation": -45,
+        "scale": 62,
+        "opacity": 100
+      },
+      "to": {
+        "x": 522,
+        "y": 218,
+        "rotation": 9,
+        "scale": 110,
+        "opacity": 100
+      }
+    },
+    {
+      "id": "t2",
+      "asset": "pollen",
+      "name": "",
+      "visible": true,
+      "delay": 480,
+      "duration": 1650,
+      "stiffness": 362,
+      "damping": 26,
+      "mass": 0.75,
+      "from": {
+        "x": 300,
+        "y": 300,
+        "rotation": -30,
+        "scale": 60,
+        "opacity": 0
+      },
+      "to": {
+        "x": 493,
+        "y": 248,
+        "rotation": 0,
+        "scale": 100,
+        "opacity": 100
+      }
+    },
+    {
+      "id": "t3",
+      "asset": "daisy",
+      "name": "",
+      "visible": true,
+      "delay": 0,
+      "duration": 1900,
+      "stiffness": 165,
+      "damping": 10,
+      "mass": 1,
+      "from": {
+        "x": 814,
+        "y": 523,
+        "rotation": 67,
+        "scale": 34,
+        "opacity": 15
+      },
+      "to": {
+        "x": 777,
+        "y": 351,
+        "rotation": -22,
+        "scale": 123,
+        "opacity": 100
+      }
+    },
+    {
+      "id": "t4",
+      "asset": "cloud",
+      "name": "",
+      "visible": true,
+      "delay": 40,
+      "duration": 2100,
+      "stiffness": 62,
+      "damping": 15,
+      "mass": 1.2,
+      "from": {
+        "x": 353,
+        "y": 100,
+        "rotation": 4,
+        "scale": 80,
+        "opacity": 100
+      },
+      "to": {
+        "x": 198,
+        "y": 117,
+        "rotation": -5,
+        "scale": 89,
+        "opacity": 100
+      }
+    }
+  ]
+}

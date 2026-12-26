@@ -1,0 +1,50 @@
+name: Springyard
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  core:
+    strategy:
+      matrix:
+        node: [20, 22, 24]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm test
+      - run: node tools/inline.cjs "$RUNNER_TEMP/Springyard.html"
+      - name: Test exactly what the local package ships
+        run: |
+          npm pack --pack-destination "$RUNNER_TEMP" --ignore-scripts
+          npm install --offline --ignore-scripts --no-save --no-audit --no-fund --prefix "$RUNNER_TEMP/consumer" "$RUNNER_TEMP"/springyard-*.tgz
+          cd "$RUNNER_TEMP/consumer/node_modules/springyard"
+          node -e "require('.').validate(require('./examples/orbit.json'))"
+          npm test
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Supply test-only browser driver
+        run: npm install --prefix "$RUNNER_TEMP/qa" --no-save --ignore-scripts playwright-core@1.66.1
+      - name: Compare exported CSS with the editor offline
+        run: |
+          export NODE_PATH="$RUNNER_TEMP/qa/node_modules"
+          export BROWSER_EXE="$(command -v google-chrome)"
+          test -x "$BROWSER_EXE"
+          export STUDIO_PATH="$RUNNER_TEMP/Springyard.html"
+          export QA_OUT="$RUNNER_TEMP/exports"
+          node tools/inline.cjs "$STUDIO_PATH"
+          npm run test:browser
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Springyard
+          if-no-files-found: error
+          path: |
+            ${{ runner.temp }}/Springyard.html
+            ${{ runner.temp }}/exports/summary.json
+            ${{ runner.temp }}/exports/cover*.png

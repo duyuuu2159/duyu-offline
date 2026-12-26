@@ -1,0 +1,1173 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' file: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Duyu 中文离线工具箱</title>
+<style>
+* { box-sizing: border-box }
+:root {
+  color-scheme: light;
+  --paper:#fff; --ink:#171a20; --meta:#606670; --quiet:#747b87; --line:#e5e7ea;
+  --inset:#f4f5f6; --accent:#ce4024; --focus:#1765ca; --star:#ac6200; --gold:#ffc34d;
+  font:15px/1.55 "Segoe UI","Microsoft YaHei UI","PingFang SC","Noto Sans SC",system-ui,sans-serif;
+}
+:root.dark {
+  color-scheme:dark;
+  --paper:#181a1c; --ink:#f2f3f5; --meta:#c3c6cd; --quiet:#afb4bb; --line:#363a3e;
+  --inset:#25292b; --accent:#ff8a6f; --focus:#80beff; --star:#ffc34d; --gold:#ffc34d;
+}
+[hidden] { display:none !important }
+body { margin:0; color:var(--ink); background:var(--paper); min-height:100vh; display:flex; flex-direction:column }
+main { flex:1 }
+button,input,select { font:inherit; border:0; background:transparent; color:inherit; padding:0; min-width:0 }
+button,a,select { cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent }
+button,a { text-decoration:none; color:inherit }
+button,footer a,.mark,.actions,.modes,.switch,.compact,.search,h1,nav,.bar,footer {
+  display:flex; align-items:center; gap:8px;
+}
+button { justify-content:center; font-weight:550; border-radius:6px; min-height:40px }
+button:hover,footer a:hover { color:var(--accent) }
+a:focus-visible,button:focus-visible,select:focus-visible { outline:3px solid var(--focus); outline-offset:3px }
+svg { flex:none; width:19px; height:19px }
+h1,h2,p { margin:0 }
+.wrap { width:min(92%,1480px); margin-inline:auto }
+header { border-bottom:1px solid var(--line) }
+.bar { display:grid; grid-template-columns:1fr minmax(300px,37%) 1fr; gap:24px; min-height:86px }
+h1 { font-size:25px; font-weight:720; line-height:1.2; white-space:nowrap; gap:10px }
+.mark { width:36px; height:36px; border-radius:8px; background:#e94c2e; color:white; justify-content:center }
+.mark svg { width:25px; height:25px; stroke-width:2 }
+.brand { font-weight:600; font-size:18px; border-left:1px solid var(--line); padding-left:14px; margin-left:4px }
+.search { height:44px; padding:0 6px 0 15px; gap:11px; border-radius:8px; color:var(--meta); background:var(--inset) }
+.search:focus-within { outline:2px solid var(--focus) }
+input { width:100%; outline:none; height:100%; color:var(--ink) }
+input::placeholder { color:var(--meta); opacity:1 }
+input::-webkit-search-cancel-button { display:none }
+.actions { justify-self:end; gap:17px }
+.icon { flex:none; width:40px; height:40px; padding:0; color:var(--meta) }
+.icon:hover,.save:hover { background:var(--inset); color:var(--ink) }
+#favorites { font-size:15px; gap:7px }
+#favorites[aria-pressed="true"] { color:var(--star) }
+#nFav { font-size:14px; font-weight:500; color:var(--meta); min-width:1ch; font-variant-numeric:tabular-nums }
+button[aria-pressed="true"] .lucide-star { fill:var(--gold); stroke:var(--star) }
+#theme { border:1px solid var(--line); border-radius:50% }
+.dark .lucide-moon,:root:not(.dark) .lucide-sun { display:none }
+.tools { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:26px; border-bottom:1px solid var(--line) }
+nav { gap:26px }
+nav button { color:var(--meta); position:relative; white-space:nowrap; border-radius:0; height:74px; font-size:15px; gap:7px }
+nav button[aria-pressed="true"] { color:var(--ink); font-weight:650 }
+nav button[aria-pressed="true"]::after { content:""; position:absolute; bottom:-1px; height:3px; background:var(--accent); width:100% }
+nav button[aria-pressed="true"] svg { color:var(--accent) }
+.modes { gap:18px; color:var(--meta); font-size:14px; font-variant-numeric:tabular-nums }
+.switch { padding:3px; gap:2px; background:var(--inset); border-radius:8px }
+.switch button { width:35px; height:31px; min-height:31px }
+.switch button[aria-pressed="true"] { background:var(--paper); color:var(--ink); box-shadow:0 1px 4px #0b162421 }
+.switch svg { height:17px; width:17px }
+.compact { display:none }
+#catalog { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:36px 24px }
+article { position:relative; min-width:0 }
+article a { display:block }
+article img { width:100%; height:auto; aspect-ratio:8/5; border:1px solid var(--line); border-radius:8px; display:block; background:var(--inset); object-fit:contain }
+article a:hover img { border-color:var(--quiet); box-shadow:0 5px 17px #101a2a13 }
+article a:hover h2 { color:var(--accent) }
+.info { margin-top:13px }
+h2 { font-size:18px; font-weight:650; line-height:1.5; display:flex; align-items:baseline; flex-wrap:wrap; gap:0 10px; padding-right:37px }
+h2 span { font-size:14px; font-weight:450; color:var(--meta) }
+.info p { color:var(--meta); margin-top:5px; font-size:14px; line-height:1.65; text-wrap:pretty }
+.save { position:absolute; right:0; top:0; margin-top:calc(62.5% + 5px); color:var(--quiet) }
+#catalog:not(.list) h2 { padding-right:45px }
+.save:hover { color:var(--star) }
+#catalog.list { display:block }
+.list article { display:flex; gap:16px; align-items:center; border-bottom:1px solid var(--line); padding-block:15px }
+.list article:first-child { padding-top:0 }
+.list article a { flex:1; display:flex; align-items:center; gap:22px }
+.list article img { width:125px; flex:none; border-radius:5px }
+.list .info { margin:0 }
+.list h2 { padding:0 }
+.list .save { position:static; margin:0 }
+#empty { text-align:center; padding-block:95px }
+#empty>svg { width:42px; height:42px; color:var(--quiet) }
+#empty h2 { margin:14px auto 18px; justify-content:center; padding:0; font-size:20px }
+#reset { margin:auto; color:var(--accent) }
+#notice { font-size:14px; margin:0 0 22px; color:var(--meta) }
+footer.wrap { border-top:1px solid var(--line); display:flex; flex-wrap:wrap; gap:14px 28px; padding:23px 0 30px; margin-top:48px; font-size:14px; color:var(--meta) }
+#return { margin-left:auto; gap:6px }
+#return svg { width:16px }
+@media(min-width:901px) and (max-width:1180px) {
+  nav { gap:18px }
+  nav button { gap:5px; font-size:14px }
+  nav button svg { width:16px }
+  .bar { gap:12px }
+}
+@media(max-width:1230px) {
+  #catalog { grid-template-columns:repeat(3,minmax(0,1fr)) }
+}
+@media(max-width:1000px) {
+  nav button svg { display:none }
+  .brand { padding-left:10px; margin-left:0; font-size:17px }
+  .actions { gap:10px }
+  h1 { gap:8px; font-size:22px }
+}
+@media(max-width:900px) {
+  #catalog { grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px 20px }
+  nav { display:none }
+  .compact { display:flex; gap:8px; position:relative; color:var(--meta); font-size:14px }
+  select { appearance:none; cursor:pointer; font-weight:620; font-size:15px; color:var(--ink); height:44px; padding:0 22px 0 2px }
+  .compact svg { position:absolute; pointer-events:none; right:0; width:16px; color:var(--ink) }
+  .tools { margin-bottom:20px; min-height:68px }
+  .bar { grid-template-columns:1fr auto; row-gap:14px; padding:18px 0 15px }
+  .search { grid-row:2; grid-column:1/-1 }
+  input { font-size:16px }
+  .switch button { width:40px; min-height:36px }
+}
+@media(max-width:640px) {
+  #catalog { grid-template-columns:minmax(0,1fr) }
+  .wrap { width:calc(100% - 36px) }
+  .bar { column-gap:8px; padding:12px 0; row-gap:10px }
+  .mark { width:31px; height:31px; border-radius:7px }
+  .mark svg { width:22px; height:22px }
+  .brand { font-size:16px }
+  #favorites span { display:none }
+  #favorites { min-width:42px; gap:5px }
+  .actions { gap:7px }
+  .tools { min-height:65px; border-bottom:none; margin-bottom:4px }
+  .modes { gap:12px }
+  .info { margin-top:11px }
+  .info p { margin-top:3px }
+  .save { width:44px; height:44px; margin-top:62.5% }
+  #catalog:not(.list) .info p { margin-top:7px }
+  .list article { gap:6px }
+  .list article img { width:82px }
+  .list article a { gap:12px }
+  .list h2 { font-size:16px; gap:0 7px }
+  .list h2 span { font-size:13px }
+  .list p { line-height:1.5; font-size:13px }
+  footer.wrap { font-size:13px; gap:12px }
+  footer span { display:none }
+}
+@media(max-width:370px) {
+  .wrap { width:calc(100% - 28px) }
+  h1 { font-size:20px; gap:6px }
+  .brand { font-size:15px; padding-left:7px }
+  .list article img { display:none }
+  .actions { gap:3px }
+  .modes { gap:7px }
+  h2 { gap:1px 7px; font-size:17px }
+}
+@media(prefers-reduced-motion:no-preference) {
+  article img,button,h2 { transition:color .14s,background-color .14s,box-shadow .15s,border-color .15s }
+}
+@media(forced-colors:active) {
+  button[aria-pressed=true] { outline:2px solid Highlight }
+  .mark,article img,.search { border:1px solid ButtonText }
+}
+</style>
+</head>
+<body>
+<header id="top">
+  <div class="bar wrap">
+    <h1><span class="mark"><svg aria-hidden="true" focusable="false"
+  class="lucide lucide-library-big"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect width="8" height="18" x="3" y="3" rx="1" />
+  <path d="M7 3v18" />
+  <path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z" />
+</svg></span><span>Duyu</span><span class="brand">离线工具箱</span></h1>
+    <div role="search" class="search">
+      <svg aria-hidden="true" focusable="false"
+  class="lucide lucide-search"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="11" cy="11" r="8" />
+  <path d="m21 21-4.3-4.3" />
+</svg>
+      <input type="search" id="q" maxlength="90" aria-label="搜索项目" aria-keyshortcuts="Control+k Meta+k /" autocomplete="off" placeholder="搜索名称、用途或文件格式">
+      <button id="clear" class="icon" type="button" title="清空搜索" aria-label="清空搜索" hidden><svg aria-hidden="true" focusable="false"
+  class="lucide lucide-x"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M18 6 6 18" />
+  <path d="m6 6 12 12" />
+</svg></button>
+    </div>
+    <div class="actions">
+      <button id="favorites" aria-label="我的收藏" title="我的收藏" aria-pressed="false"><svg aria-hidden="true" focusable="false"
+  class="lucide lucide-star"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
+</svg><span>我的收藏</span><b id="nFav">0</b></button>
+      <button id="theme" class="icon" aria-label="切换到深色模式" title="切换到深色模式"><svg aria-hidden="true" focusable="false"
+  class="lucide lucide-moon"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+</svg><svg aria-hidden="true" focusable="false"
+  class="lucide lucide-sun"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="4" />
+  <path d="M12 2v2" />
+  <path d="M12 20v2" />
+  <path d="m4.93 4.93 1.41 1.41" />
+  <path d="m17.66 17.66 1.41 1.41" />
+  <path d="M2 12h2" />
+  <path d="M20 12h2" />
+  <path d="m6.34 17.66-1.41 1.41" />
+  <path d="m19.07 4.93-1.41 1.41" />
+</svg></button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="tools">
+    <nav id="categories" aria-label="按用途筛选"><button data-cat="all" aria-pressed="true"><svg aria-hidden="true" focusable="false"
+  class="lucide lucide-compass"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z" />
+  <circle cx="12" cy="12" r="10" />
+</svg>全部项目</button>
+<button data-cat="daily" aria-pressed="false"><svg aria-hidden="true" focusable="false"
+  class="lucide lucide-calendar-days"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M8 2v4" />
+  <path d="M16 2v4" />
+  <rect width="18" height="18" x="3" y="4" rx="2" />
+  <path d="M3 10h18" />
+  <path d="M8 14h.01" />
+  <path d="M12 14h.01" />
+  <path d="M16 14h.01" />
+  <path d="M8 18h.01" />
+  <path d="M12 18h.01" />
+  <path d="M16 18h.01" />
+</svg>日常效率</button>
+<button data-cat="design" aria-pressed="false"><svg aria-hidden="true" focusable="false"
+  class="lucide lucide-images"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M18 22H4a2 2 0 0 1-2-2V6" />
+  <path d="m22 13-1.296-1.296a2.41 2.41 0 0 0-3.408 0L11 18" />
+  <circle cx="12" cy="8" r="2" />
+  <rect width="16" height="16" x="6" y="2" rx="2" />
+</svg>图像设计</button>
+<button data-cat="media" aria-pressed="false"><svg aria-hidden="true" focusable="false"
+  class="lucide lucide-music-2"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="8" cy="18" r="4" />
+  <path d="M12 18V2l7 4" />
+</svg>影音创作</button>
+<button data-cat="data" aria-pressed="false"><svg aria-hidden="true" focusable="false"
+  class="lucide lucide-chart-no-axes-combined"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 16v5" />
+  <path d="M16 14v7" />
+  <path d="M20 10v11" />
+  <path d="m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15" />
+  <path d="M4 18v3" />
+  <path d="M8 14v7" />
+</svg>开发数据</button>
+<button data-cat="print" aria-pressed="false"><svg aria-hidden="true" focusable="false"
+  class="lucide lucide-scissors"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="6" cy="6" r="3" />
+  <path d="M8.12 8.12 12 12" />
+  <path d="M20 4 8.12 15.88" />
+  <circle cx="6" cy="18" r="3" />
+  <path d="M14.8 14.8 20 20" />
+</svg>手工打印</button>
+<button data-cat="play" aria-pressed="false"><svg aria-hidden="true" focusable="false"
+  class="lucide lucide-gamepad-2"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <line x1="6" x2="10" y1="11" y2="11" />
+  <line x1="8" x2="8" y1="9" y2="13" />
+  <line x1="15" x2="15.01" y1="12" y2="12" />
+  <line x1="18" x2="18.01" y1="10" y2="10" />
+  <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z" />
+</svg>休闲益智</button></nav>
+    <label class="compact" id="topics">分类<select id="category" aria-label="分类"><option value="all">全部项目</option>
+<option value="daily">日常效率</option>
+<option value="design">图像设计</option>
+<option value="media">影音创作</option>
+<option value="data">开发数据</option>
+<option value="print">手工打印</option>
+<option value="play">休闲益智</option></select><svg aria-hidden="true" focusable="false"
+  class="lucide lucide-chevron-down"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m6 9 6 6 6-6" />
+</svg></label>
+    <div class="modes">
+      <output id="count" aria-live="polite">26 项</output>
+      <div class="switch" role="group" aria-label="排列方式">
+        <button class="icon" id="grid" title="图览" aria-label="图览" aria-pressed="true"><svg aria-hidden="true" focusable="false"
+  class="lucide lucide-layout-grid"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect width="7" height="7" x="3" y="3" rx="1" />
+  <rect width="7" height="7" x="14" y="3" rx="1" />
+  <rect width="7" height="7" x="14" y="14" rx="1" />
+  <rect width="7" height="7" x="3" y="14" rx="1" />
+</svg></button>
+        <button class="icon" id="list" title="列表" aria-label="列表" aria-pressed="false"><svg aria-hidden="true" focusable="false"
+  class="lucide lucide-list"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M3 12h.01" />
+  <path d="M3 18h.01" />
+  <path d="M3 6h.01" />
+  <path d="M8 12h13" />
+  <path d="M8 18h13" />
+  <path d="M8 6h13" />
+</svg></button>
+      </div>
+    </div>
+  </div>
+  <div role="status" id="notice" hidden>浏览器未允许本地存储，收藏和偏好仅在本页有效。</div>
+  <div id="catalog"><article data-id="frameport" data-group="media" data-search="FramePort 视频分镜 影音创作 给本地视频截帧，标记时间码和拍摄备注。 抽帧 画面 影片 故事板 mp4 storyboard 时间轴">
+  <a href="apps/frameport.html?lang=zh-CN" aria-labelledby="h-frameport" aria-describedby="desc-frameport">
+    <img alt="" src="previews/frameport.webp" width="896" height="560">
+    <div class="info"><h2 id="h-frameport">视频分镜 <span lang="en">FramePort</span></h2>
+    <p id="desc-frameport">给本地视频截帧，标记时间码和拍摄备注。</p></div>
+  </a>
+  <button class="icon save" title="收藏视频分镜" aria-label="收藏视频分镜" aria-pressed="false"><svg aria-hidden="true" focusable="false"
+  class="lucide lucide-star"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
+</svg></button>
+</article>
+<article data-id="weekwheel" data-group="daily" data-search="Weekwheel 跨时区会议 日常效率 对照各地工作时间，找出合适的会议时段。 会议 排期 开会 时差 日历 预约 时区 时间">
+  <a href="apps/weekwheel.html?lang=zh-CN" aria-labelledby="h-weekwheel" aria-describedby="desc-weekwheel">
+    <img alt="" src="previews/weekwheel.webp" width="896" height="560">
+    <div class="info"><h2 id="h-weekwheel">跨时区会议 <span lang="en">Weekwheel</span></h2>
+    <p id="desc-weekwheel">对照各地工作时间，找出合适的会议时段。</p></div>
+  </a>
+  <button class="icon save" title="收藏跨时区会议" aria-label="收藏跨时区会议" aria-pressed="false"><svg aria-hidden="true" focusable="false"
+  class="lucide lucide-star"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
+</svg></button>
+</article>
+<article data-id="inkmotion" data-group="design" data-search="Inkmotion 逐帧画室 图像设计 在时间轴上画出连续动作，回放手绘动画。 动图 画画 绘图 动画 逐帧 锦鲤">
+  <a href="apps/inkmotion.html?lang=zh-CN" aria-labelledby="h-inkmotion" aria-describedby="desc-inkmotion">
+    <img alt="" src="previews/inkmotion.webp" width="896" height="560">
+    <div class="info"><h2 id="h-inkmotion">逐帧画室 <span lang="en">Inkmotion</span></h2>
+    <p id="desc-inkmotion">在时间轴上画出连续动作，回放手绘动画。</p></div>
+  </a>
+  <button class="icon save" title="收藏逐帧画室" aria-label="收藏逐帧画室" aria-pressed="false"><svg aria-hidden="true" focusable="false"
+  class="lucide lucide-star"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
+</svg></button>
+</article>
+<article data-id="lanternloop" data-group="play" data-search="LanternLoop 灯火成环 休闲益智 按数字提示画出闭环，点亮沿途的村庄。 游戏 连线 解谜 逻辑 一笔画 闭合 回路 数回 休闲">
+  <a href="apps/lanternloop.html?lang=zh-CN" aria-labelledby="h-lanternloop" aria-describedby="desc-lanternloop">
+    <img alt="" src="previews/lanternloop.webp" width="896" height="560">
+    <div class="info"><h2 id="h-lanternloop">灯火成环 <span lang="en">LanternLoop</span></h2>
+    <p id="desc-lanternloop">按数字提示画出闭环，点亮沿途的村庄。</p></div>
+  </a>
+  <button class="icon save" title="收藏灯火成环" aria-label="收藏灯火成环" aria-pressed="false"><svg aria-hidden="true" focusable="false"
+  class="lucide lucide-star"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
+</svg></button>
+</article>
+<article data-id="fridgeflow" data-group="daily" data-search="FridgeFlow 冰箱管家 日常效率 按优先顺序整理食材，列出今天先吃什么。 清单 保鲜 临期 剩菜 食物 游戏 过期 蔬菜 水果 采购">
+  <a href="apps/fridgeflow.html?lang=zh-CN" aria-labelledby="h-fridgeflow" aria-describedby="desc-fridgeflow">
+    <img alt="" src="previews/fridgeflow.webp" width="896" height="560">
+    <div class="info"><h2 id="h-fridgeflow">冰箱管家 <span lang="en">FridgeFlow</span></h2>
+    <p id="desc-fridgeflow">按优先顺序整理食材，列出今天先吃什么。</p></div>
+  </a>
+  <button class="icon save" title="收藏冰箱管家" aria-label="收藏冰箱管家" aria-pressed="false"><svg aria-hidden="true" focusable="false"
+  class="lucide lucide-star"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
+</svg></button>
+</article>
+<article data-id="flowatlas" data-group="data" data-search="FlowAtlas 桑基图工作室 开发数据 画出资金或物料流向，导出节点核对表。 csv 流量 流向 差额 损耗 报表 数据可视化 sankey">
+  <a href="apps/flowatlas.html?lang=zh-CN" aria-labelledby="h-flowatlas" aria-describedby="desc-flowatlas">
+    <img alt="" src="previews/flowatlas.webp" width="896" height="560">
+    <div class="info"><h2 id="h-flowatlas">桑基图工作室 <span lang="en">FlowAtlas</span></h2>
+    <p id="desc-flowatlas">画出资金或物料流向，导出节点核对表。</p></div>
+  </a>
+  <button class="icon save" title="收藏桑基图工作室" aria-label="收藏桑基图工作室" aria-pressed="false"><svg aria-hidden="true" focusable="false"
+  class="lucide lucide-star"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
+</svg></button>
+</article>
+<article data-id="snapfolio" data-group="design" data-search="Snapfolio 离线选片台 图像设计 为本地照片打分，分享轻量选片册。 图片 摄影 相册 筛选 照片 看图 评分">
+  <a href="apps/snapfolio.html?lang=zh-CN" aria-labelledby="h-snapfolio" aria-describedby="desc-snapfolio">
+    <img alt="" src="previews/snapfolio.webp" width="896" height="560">
+    <div class="info"><h2 id="h-snapfolio">离线选片台 <span lang="en">Snapfolio</span></h2>
+    <p id="desc-snapfolio">为本地照片打分，分享轻量选片册。</p></div>
+  </a>
+  <button class="icon save" title="收藏离线选片台" aria-label="收藏离线选片台" aria-pressed="false"><svg aria-hidden="true" focusable="false"
+  class="lucide lucide-star"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
+</svg></button>
+</article>
+<article data-id="foldcrate" data-group="print" data-search="FoldCrate 纸盒工坊 手工打印 输入长宽高，生成带裁切线和折线的展开图。 包装 纸模 盒型 手作 刀版 包装盒">
+  <a href="apps/foldcrate.html?lang=zh-CN" aria-labelledby="h-foldcrate" aria-describedby="desc-foldcrate">
+    <img alt="" src="previews/foldcrate.webp" width="896" height="560">
+    <div class="info"><h2 id="h-foldcrate">纸盒工坊 <span lang="en">FoldCrate</span></h2>
+    <p id="desc-foldcrate">输入长宽高，生成带裁切线和折线的展开图。</p></div>
+  </a>
+  <button class="icon save" title="收藏纸盒工坊" aria-label="收藏纸盒工坊" aria-pressed="false"><svg aria-hidden="true" focusable="false"
+  class="lucide lucide-star"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
+</svg></button>
+</article>
+<article data-id="cuebreeze" data-group="daily" data-search="CueBreeze 双窗提词器 日常效率 练习定时讲稿，回放超时最多的段落。 演讲 口播 台词 计时器 彩排 提词 稿子 滚动 字幕 主持">
+  <a href="apps/cuebreeze.html?lang=zh-CN" aria-labelledby="h-cuebreeze" aria-describedby="desc-cuebreeze">
+    <img alt="" src="previews/cuebreeze.webp" width="896" height="560">
+    <div class="info"><h2 id="h-cuebreeze">双窗提词器 <span lang="en">CueBreeze</span></h2>
+    <p id="desc-cuebreeze">练习定时讲稿，回放超时最多的段落。</p></div>
+  </a>
+  <button class="icon save" title="收藏双窗提词器" aria-label="收藏双窗提词器" aria-pressed="false"><svg aria-hidden="true" focusable="false"
+  class="lucide lucide-star"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
+</svg></button>
+</article>
+<article data-id="driftregatta" data-group="play" data-search="DriftRegatta 风帆小径 休闲益智 按风向安排三艘船的路线，逐步回看航程。 游戏 帆船 益智 解谜 航海 逐拍 航线 风向标">
+  <a href="apps/driftregatta.html?lang=zh-CN" aria-labelledby="h-driftregatta" aria-describedby="desc-driftregatta">
+    <img alt="" src="previews/driftregatta.webp" width="896" height="560">
+    <div class="info"><h2 id="h-driftregatta">风帆小径 <span lang="en">DriftRegatta</span></h2>
+    <p id="desc-driftregatta">按风向安排三艘船的路线，逐步回看航程。</p></div>
+  </a>
+  <button class="icon save" title="收藏风帆小径" aria-label="收藏风帆小径" aria-pressed="false"><svg aria-hidden="true" focusable="false"
+  class="lucide lucide-star"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
+</svg></button>
+</article>
+<article data-id="tracklens" data-group="media" data-search="TrackLens 音频分段 影音创作 试听波形切点，按音频帧精确拆分 WAV。 音乐 切割 剪辑 切片 录音 分轨 声音">
+  <a href="apps/tracklens.html?lang=zh-CN" aria-labelledby="h-tracklens" aria-describedby="desc-tracklens">
+    <img alt="" src="previews/tracklens.webp" width="896" height="560">
+    <div class="info"><h2 id="h-tracklens">音频分段 <span lang="en">TrackLens</span></h2>
+    <p id="desc-tracklens">试听波形切点，按音频帧精确拆分 WAV。</p></div>
+  </a>
+  <button class="icon save" title="收藏音频分段" aria-label="收藏音频分段" aria-pressed="false"><svg aria-hidden="true" focusable="false"
+  class="lucide lucide-star"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
+</svg></button>
+</article>
+<article data-id="branchglass" data-group="data" data-search="BranchGlass JSON 对比 开发数据 区分记录移动与内容修改，导出差异报告。 比较 diff 数据 结构 变更 markdown 文件 核对">
+  <a href="apps/branchglass.html?lang=zh-CN" aria-labelledby="h-branchglass" aria-describedby="desc-branchglass">
+    <img alt="" src="previews/branchglass.webp" width="896" height="560">
+    <div class="info"><h2 id="h-branchglass">JSON 对比 <span lang="en">BranchGlass</span></h2>
+    <p id="desc-branchglass">区分记录移动与内容修改，导出差异报告。</p></div>
+  </a>
+  <button class="icon save" title="收藏JSON 对比" aria-label="收藏JSON 对比" aria-pressed="false"><svg aria-hidden="true" focusable="false"
+  class="lucide lucide-star"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
+</svg></button>
+</article>
+<article data-id="recallpier" data-group="daily" data-search="RecallPier 记忆卡片 日常效率 用抽认卡复习，分享不含个人记录的卡组。 背单词 闪卡 记忆 学习 题库 背诵 复习">
+  <a href="apps/recallpier.html?lang=zh-CN" aria-labelledby="h-recallpier" aria-describedby="desc-recallpier">
+    <img alt="" src="previews/recallpier.webp" width="896" height="560">
+    <div class="info"><h2 id="h-recallpier">记忆卡片 <span lang="en">RecallPier</span></h2>
+    <p id="desc-recallpier">用抽认卡复习，分享不含个人记录的卡组。</p></div>
+  </a>
+  <button class="icon save" title="收藏记忆卡片" aria-label="收藏记忆卡片" aria-pressed="false"><svg aria-hidden="true" focusable="false"
+  class="lucide lucide-star"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
+</svg></button>
+</article>
+<article data-id="gridglyph" data-group="design" data-search="Gridglyph 像素字库 图像设计 绘制像素字形，批量补字并导出 TTF 字体。 truetype 点阵 字体 字库 字符 图标 像素画">
+  <a href="apps/gridglyph.html?lang=zh-CN" aria-labelledby="h-gridglyph" aria-describedby="desc-gridglyph">
+    <img alt="" src="previews/gridglyph.webp" width="896" height="560">
+    <div class="info"><h2 id="h-gridglyph">像素字库 <span lang="en">Gridglyph</span></h2>
+    <p id="desc-gridglyph">绘制像素字形，批量补字并导出 TTF 字体。</p></div>
+  </a>
+  <button class="icon save" title="收藏像素字库" aria-label="收藏像素字库" aria-pressed="false"><svg aria-hidden="true" focusable="false"
+  class="lucide lucide-star"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
+</svg></button>
+</article>
+<article data-id="pulseweft" data-group="media" data-search="Pulseweft 节奏工作室 影音创作 编排鼓点与力度变化，导出 WAV 或 MIDI。 音乐 打击乐 打鼓 节拍 音频 作曲 节奏">
+  <a href="apps/pulseweft.html?lang=zh-CN" aria-labelledby="h-pulseweft" aria-describedby="desc-pulseweft">
+    <img alt="" src="previews/pulseweft.webp" width="896" height="560">
+    <div class="info"><h2 id="h-pulseweft">节奏工作室 <span lang="en">Pulseweft</span></h2>
+    <p id="desc-pulseweft">编排鼓点与力度变化，导出 WAV 或 MIDI。</p></div>
+  </a>
+  <button class="icon save" title="收藏节奏工作室" aria-label="收藏节奏工作室" aria-pressed="false"><svg aria-hidden="true" focusable="false"
+  class="lucide lucide-star"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
+</svg></button>
+</article>
+<article data-id="foliofold" data-group="print" data-search="Foliofold 小册子拼版 手工打印 预览双面折页顺序，核对 PDF 打印校样。 书籍 印刷 折页 排版 装订 纸张 小书">
+  <a href="apps/foliofold.html?lang=zh-CN" aria-labelledby="h-foliofold" aria-describedby="desc-foliofold">
+    <img alt="" src="previews/foliofold.webp" width="896" height="560">
+    <div class="info"><h2 id="h-foliofold">小册子拼版 <span lang="en">Foliofold</span></h2>
+    <p id="desc-foliofold">预览双面折页顺序，核对 PDF 打印校样。</p></div>
+  </a>
+  <button class="icon save" title="收藏小册子拼版" aria-label="收藏小册子拼版" aria-pressed="false"><svg aria-hidden="true" focusable="false"
+  class="lucide lucide-star"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
+</svg></button>
+</article>
+<article data-id="shelfdelta" data-group="data" data-search="ShelfDelta 目录空间对比 开发数据 比较两次目录快照，找出占用增长的文件。 文件夹 体积 硬盘 磁盘 容量 大文件 差异 快照 存储">
+  <a href="apps/shelfdelta.html?lang=zh-CN" aria-labelledby="h-shelfdelta" aria-describedby="desc-shelfdelta">
+    <img alt="" src="previews/shelfdelta.webp" width="896" height="560">
+    <div class="info"><h2 id="h-shelfdelta">目录空间对比 <span lang="en">ShelfDelta</span></h2>
+    <p id="desc-shelfdelta">比较两次目录快照，找出占用增长的文件。</p></div>
+  </a>
+  <button class="icon save" title="收藏目录空间对比" aria-label="收藏目录空间对比" aria-pressed="false"><svg aria-hidden="true" focusable="false"
+  class="lucide lucide-star"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
+</svg></button>
+</article>
+<article data-id="chordharbor" data-group="media" data-search="ChordHarbor 吉他和弦 影音创作 从指法反查和弦，编排顺手的和弦进行。 指板 吉他谱 练琴 乐理 音乐 guitar">
+  <a href="apps/chordharbor.html?lang=zh-CN" aria-labelledby="h-chordharbor" aria-describedby="desc-chordharbor">
+    <img alt="" src="previews/chordharbor.webp" width="896" height="560">
+    <div class="info"><h2 id="h-chordharbor">吉他和弦 <span lang="en">ChordHarbor</span></h2>
+    <p id="desc-chordharbor">从指法反查和弦，编排顺手的和弦进行。</p></div>
+  </a>
+  <button class="icon save" title="收藏吉他和弦" aria-label="收藏吉他和弦" aria-pressed="false"><svg aria-hidden="true" focusable="false"
+  class="lucide lucide-star"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
+</svg></button>
+</article>
+<article data-id="prismpress" data-group="design" data-search="PrismPress 版画分色 图像设计 将照片拆成多张色版，预览油墨叠印效果。 图片 印刷 海报 套色 版画 分色 照片">
+  <a href="apps/prismpress.html?lang=zh-CN" aria-labelledby="h-prismpress" aria-describedby="desc-prismpress">
+    <img alt="" src="previews/prismpress.webp" width="896" height="560">
+    <div class="info"><h2 id="h-prismpress">版画分色 <span lang="en">PrismPress</span></h2>
+    <p id="desc-prismpress">将照片拆成多张色版，预览油墨叠印效果。</p></div>
+  </a>
+  <button class="icon save" title="收藏版画分色" aria-label="收藏版画分色" aria-pressed="false"><svg aria-hidden="true" focusable="false"
+  class="lucide lucide-star"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
+</svg></button>
+</article>
+<article data-id="loomlogic" data-group="play" data-search="LoomLogic 织带谜局 休闲益智 对照列计数与环的位置，找出正确织法。 游戏 逻辑 数字 解谜 编织 每日挑战 织样">
+  <a href="apps/loomlogic.html?lang=zh-CN" aria-labelledby="h-loomlogic" aria-describedby="desc-loomlogic">
+    <img alt="" src="previews/loomlogic.webp" width="896" height="560">
+    <div class="info"><h2 id="h-loomlogic">织带谜局 <span lang="en">LoomLogic</span></h2>
+    <p id="desc-loomlogic">对照列计数与环的位置，找出正确织法。</p></div>
+  </a>
+  <button class="icon save" title="收藏织带谜局" aria-label="收藏织带谜局" aria-pressed="false"><svg aria-hidden="true" focusable="false"
+  class="lucide lucide-star"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
+</svg></button>
+</article>
+<article data-id="lorerail" data-group="daily" data-search="LoreRail 分支故事 日常效率 串联多条剧情路线，导出独立 HTML 阅读器。 互动小说 剧本 故事 写作 文本 文字游戏 创作">
+  <a href="apps/lorerail.html?lang=zh-CN" aria-labelledby="h-lorerail" aria-describedby="desc-lorerail">
+    <img alt="" src="previews/lorerail.webp" width="896" height="560">
+    <div class="info"><h2 id="h-lorerail">分支故事 <span lang="en">LoreRail</span></h2>
+    <p id="desc-lorerail">串联多条剧情路线，导出独立 HTML 阅读器。</p></div>
+  </a>
+  <button class="icon save" title="收藏分支故事" aria-label="收藏分支故事" aria-pressed="false"><svg aria-hidden="true" focusable="false"
+  class="lucide lucide-star"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
+</svg></button>
+</article>
+<article data-id="reliefmint" data-group="print" data-search="ReliefMint 图片转浮雕 手工打印 把照片变成可供 3D 打印的 STL 或 OBJ 模型。 立体 3d建模 照片 网格 模具">
+  <a href="apps/reliefmint.html?lang=zh-CN" aria-labelledby="h-reliefmint" aria-describedby="desc-reliefmint">
+    <img alt="" src="previews/reliefmint.webp" width="896" height="560">
+    <div class="info"><h2 id="h-reliefmint">图片转浮雕 <span lang="en">ReliefMint</span></h2>
+    <p id="desc-reliefmint">把照片变成可供 3D 打印的 STL 或 OBJ 模型。</p></div>
+  </a>
+  <button class="icon save" title="收藏图片转浮雕" aria-label="收藏图片转浮雕" aria-pressed="false"><svg aria-hidden="true" focusable="false"
+  class="lucide lucide-star"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
+</svg></button>
+</article>
+<article data-id="timbregrove" data-group="media" data-search="TimbreGrove 拟音工坊 影音创作 混合自然声与合成声，制作分层音效。 音乐 音频 拟音 环境音 白噪音 音效 声音 录音">
+  <a href="apps/timbregrove.html?lang=zh-CN" aria-labelledby="h-timbregrove" aria-describedby="desc-timbregrove">
+    <img alt="" src="previews/timbregrove.webp" width="896" height="560">
+    <div class="info"><h2 id="h-timbregrove">拟音工坊 <span lang="en">TimbreGrove</span></h2>
+    <p id="desc-timbregrove">混合自然声与合成声，制作分层音效。</p></div>
+  </a>
+  <button class="icon save" title="收藏拟音工坊" aria-label="收藏拟音工坊" aria-pressed="false"><svg aria-hidden="true" focusable="false"
+  class="lucide lucide-star"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
+</svg></button>
+</article>
+<article data-id="stackgarden" data-group="data" data-search="StackGarden 火焰图对比 开发数据 比较 CPU 采样记录，区分自身和子调用耗时。 性能 分析 优化 profiling 调用栈 火焰图 热点">
+  <a href="apps/stackgarden.html?lang=zh-CN" aria-labelledby="h-stackgarden" aria-describedby="desc-stackgarden">
+    <img alt="" src="previews/stackgarden.webp" width="896" height="560">
+    <div class="info"><h2 id="h-stackgarden">火焰图对比 <span lang="en">StackGarden</span></h2>
+    <p id="desc-stackgarden">比较 CPU 采样记录，区分自身和子调用耗时。</p></div>
+  </a>
+  <button class="icon save" title="收藏火焰图对比" aria-label="收藏火焰图对比" aria-pressed="false"><svg aria-hidden="true" focusable="false"
+  class="lucide lucide-star"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
+</svg></button>
+</article>
+<article data-id="topoquilt" data-group="print" data-search="TopoQuilt 等高线海报 手工打印 用高程网格绘制地图，查看沿线地形剖面。 海拔 地理 山地 等高线 地形图 地图">
+  <a href="apps/topoquilt.html?lang=zh-CN" aria-labelledby="h-topoquilt" aria-describedby="desc-topoquilt">
+    <img alt="" src="previews/topoquilt.webp" width="896" height="560">
+    <div class="info"><h2 id="h-topoquilt">等高线海报 <span lang="en">TopoQuilt</span></h2>
+    <p id="desc-topoquilt">用高程网格绘制地图，查看沿线地形剖面。</p></div>
+  </a>
+  <button class="icon save" title="收藏等高线海报" aria-label="收藏等高线海报" aria-pressed="false"><svg aria-hidden="true" focusable="false"
+  class="lucide lucide-star"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
+</svg></button>
+</article>
+<article data-id="springyard" data-group="design" data-search="Springyard 弹簧动效 图像设计 调整弹簧参数，预览入场动画的速度和回弹。 缓动 转场 运动 物理 弹跳 效果 弹簧动画">
+  <a href="apps/springyard.html?lang=zh-CN" aria-labelledby="h-springyard" aria-describedby="desc-springyard">
+    <img alt="" src="previews/springyard.webp" width="896" height="560">
+    <div class="info"><h2 id="h-springyard">弹簧动效 <span lang="en">Springyard</span></h2>
+    <p id="desc-springyard">调整弹簧参数，预览入场动画的速度和回弹。</p></div>
+  </a>
+  <button class="icon save" title="收藏弹簧动效" aria-label="收藏弹簧动效" aria-pressed="false"><svg aria-hidden="true" focusable="false"
+  class="lucide lucide-star"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
+</svg></button>
+</article></div>
+  <section id="empty" hidden>
+    <svg aria-hidden="true" focusable="false"
+  class="lucide lucide-search-x"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m13.5 8.5-5 5" />
+  <path d="m8.5 8.5 5 5" />
+  <circle cx="11" cy="11" r="8" />
+  <path d="m21 21-4.3-4.3" />
+</svg>
+    <h2 id="nothing">没有匹配的项目</h2>
+    <button type="button" id="reset">查看全部项目 <svg aria-hidden="true" focusable="false"
+  class="lucide lucide-arrow-right"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg></button>
+  </section>
+</main>
+<footer class="wrap"><span>Duyu · 中文离线工具箱</span><a href="README.txt">使用与许可</a><a href="#top" id="return">回到顶部 <svg aria-hidden="true" focusable="false"
+  class="lucide lucide-arrow-up"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m5 12 7-7 7 7" />
+  <path d="M12 19V5" />
+</svg></a></footer>
+<script>
+(() => {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const query = $("q"), topic = $("category"), cards = [...document.querySelectorAll("article")];
+  const tabs = [...$("categories").querySelectorAll("button")];
+  const ids = new Set(cards.map(c => c.dataset.id));
+  const norm = s => s.normalize("NFKC").toLowerCase().replace(/\s+/g," ").trim();
+  const words = new Map(cards.map(c => [c, norm(c.dataset.search)]));
+  const KEY = "duyu.shelf.v1";
+  let prefs = {};
+  try {
+    const saved = JSON.parse(localStorage.getItem(KEY));
+    if(saved && typeof saved === "object") prefs = saved;
+  } catch { $("notice").hidden = false; }
+  let favorites = new Set(Array.isArray(prefs.stars) ? prefs.stars.filter(id => ids.has(id)) : []);
+  let grid = prefs.view !== "list";
+  const scheme = matchMedia("(prefers-color-scheme: dark)");
+  let dark = typeof prefs.dark === "boolean" ? prefs.dark : scheme.matches;
+  function write() {
+    try {
+      localStorage.setItem(KEY, JSON.stringify({view:grid ? "grid" : "list", stars:[...favorites], dark:prefs.dark}));
+    } catch { $("notice").hidden = false; }
+  }
+  function theme() {
+    document.documentElement.classList.toggle("dark",dark);
+    $("theme").title = dark ? "切换到浅色模式" : "切换到深色模式";
+    $("theme").setAttribute("aria-label",$("theme").title);
+  }
+  $("theme").onclick = () => { dark = !dark; prefs.dark = dark; theme(); write(); };
+  scheme.addEventListener("change", () => {
+    if (typeof prefs.dark !== "boolean") { dark = scheme.matches; theme(); }
+  });
+  const press = (b, v) => b.setAttribute("aria-pressed",String(v));
+  function view() {
+    $("catalog").classList.toggle("list",!grid);
+    press($("list"),!grid);
+    press($("grid"),grid);
+  }
+  $("grid").onclick = () => { grid=true; view(); write(); };
+  $("list").onclick = () => { grid=false; view(); write(); };
+  let onlyFavs = false;
+  function update() {
+    let n = 0;
+    const tokens=norm(query.value).split(" ").filter(Boolean);
+    for (const c of cards) {
+      const star = favorites.has(c.dataset.id);
+      const keep = (!onlyFavs || star) && (topic.value === "all" || topic.value === c.dataset.group)
+        && tokens.every(t => words.get(c).includes(t));
+      c.hidden = !keep;
+      if (keep) n++;
+      const button=c.querySelector(".save");
+      press(button,star);
+      const name=c.querySelector("h2").firstChild.nodeValue.trim();
+      button.title = (star ? "取消收藏" : "收藏")+name;
+      button.setAttribute("aria-label",button.title);
+    }
+    for (const tab of tabs) press(tab, tab.dataset.cat === topic.value);
+    press($("favorites"), onlyFavs);
+    $("nFav").textContent=String(favorites.size);
+    $("count").textContent=n+" 项";
+    $("clear").hidden=!query.value;
+    $("empty").hidden=n>0;
+    $("nothing").textContent=onlyFavs && !favorites.size ? "还没有收藏的项目" : "没有匹配的项目";
+    try { history.replaceState({search:query.value,group:topic.value,onlyFavs},""); } catch { /* local preview without history */ }
+  }
+  function restore() {
+    const s=history.state;
+    query.value=typeof s?.search==="string" ? s.search.slice(0,90) : "";
+    topic.value=tabs.some(t=>t.dataset.cat===s?.group) ? s.group : "all";
+    onlyFavs=s?.onlyFavs===true;
+    update();
+  }
+  $("catalog").addEventListener("click",e => {
+    const b=e.target.closest(".save");
+    if(!b) return;
+    const row=b.closest("article"), id=row.dataset.id;
+    const before=cards.filter(c=>!c.hidden);
+    if(favorites.has(id)) favorites.delete(id); else favorites.add(id);
+    write(); update();
+    if(row.hidden) {
+      const after=before.filter(c=>!c.hidden);
+      const next=after[Math.min(before.indexOf(row),after.length-1)];
+      (next ? next.querySelector(".save") : $("reset")).focus();
+    }
+  });
+  $("favorites").onclick = () => { onlyFavs=!onlyFavs; update(); };
+  for(const tab of tabs) tab.onclick = () => { topic.value=tab.dataset.cat; update(); };
+  topic.onchange = update;
+  query.oninput = update;
+  function clear() { query.value=""; update(); query.focus(); }
+  $("clear").onclick = clear;
+  $("reset").onclick = () => { topic.value="all"; onlyFavs=false; clear(); };
+  $("return").onclick = e => { e.preventDefault(); window.scrollTo(0,0); query.focus({preventScroll:true}); };
+  document.addEventListener("keydown",e => {
+    if(e.isComposing || e.altKey || e.defaultPrevented) return;
+    if(((e.metaKey||e.ctrlKey) && e.key.toLowerCase()==="k") ||
+        (!e.metaKey && !e.ctrlKey && e.key==="/" && e.target!==query && e.target!==topic)) {
+      e.preventDefault(); query.focus(); query.select(); return;
+    }
+    if(e.target!==query || e.metaKey || e.ctrlKey) return;
+    if(e.key==="Escape") { e.preventDefault(); clear(); }
+    if(e.key==="Enter") {
+      e.preventDefault();
+      cards.find(c=>!c.hidden)?.querySelector("a").click();
+    }
+  });
+  window.addEventListener("pageshow",e => { if(e.persisted) restore(); });
+  theme(); view(); restore();
+})();
+</script>
+</body>
+</html>

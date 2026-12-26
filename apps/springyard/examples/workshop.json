@@ -1,0 +1,110 @@
+{
+  "format": "springyard",
+  "version": 1,
+  "name": "Torque Test",
+  "background": "workshop",
+  "duration": 2400,
+  "loop": "alternate",
+  "tracks": [
+    {
+      "id": "t1",
+      "asset": "dial",
+      "name": "",
+      "visible": true,
+      "delay": 420,
+      "duration": 1810,
+      "stiffness": 165,
+      "damping": 10,
+      "mass": 1,
+      "from": {
+        "x": 480,
+        "y": 267,
+        "rotation": -126,
+        "scale": 55,
+        "opacity": 100
+      },
+      "to": {
+        "x": 480,
+        "y": 267,
+        "rotation": 42,
+        "scale": 111,
+        "opacity": 100
+      }
+    },
+    {
+      "id": "t2",
+      "asset": "cog",
+      "name": "",
+      "visible": true,
+      "delay": 200,
+      "duration": 2140,
+      "stiffness": 362,
+      "damping": 26,
+      "mass": 0.75,
+      "from": {
+        "x": 480,
+        "y": 267,
+        "rotation": -160,
+        "scale": 50,
+        "opacity": 100
+      },
+      "to": {
+        "x": 480,
+        "y": 267,
+        "rotation": 31,
+        "scale": 122,
+        "opacity": 100
+      }
+    },
+    {
+      "id": "t3",
+      "asset": "gear",
+      "name": "",
+      "visible": true,
+      "delay": 60,
+      "duration": 2220,
+      "stiffness": 62,
+      "damping": 15,
+      "mass": 1.2,
+      "from": {
+        "x": 159,
+        "y": 107,
+        "rotation": 195,
+        "scale": 70,
+        "opacity": 100
+      },
+      "to": {
+        "x": 211,
+        "y": 180,
+        "rotation": -26,
+        "scale": 100,
+        "opacity": 100
+      }
+    },
+    {
+      "id": "t4",
+      "asset": "bolt",
+      "name": "",
+      "visible": true,
+      "delay": 320,
+      "duration": 1910,
+      "stiffness": 80,
+      "damping": 7,
+      "mass": 2,
+      "from": {
+        "x": 837,
+        "y": 483,
+        "rotation": 22,
+        "scale": 34,
+        "opacity": 0
+      },
+      "to": {
+        "x": 765,
+        "y": 331,
+        "rotation": 13,
+        "scale": 104,
+        "opacity": 100
+      }
+    }
+  ]
+}

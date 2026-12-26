@@ -1,0 +1,39 @@
+<img src="./docs/duyu-cover.webp" width="100%" alt="小册子拼版">
+
+# Foliofold · 折页小册子工作台
+
+[English](README.md)　·　**[先试一次](#start-here)**　·　[合集源码 ZIP](https://github.com/duyuuu2159/duyu-offline/archive/refs/heads/main.zip)　·　[项目目录](https://github.com/duyuuu2159/duyuuu2159/blob/main/PROJECTS.zh-CN.md)
+
+在合集的 **apps/foliofold/** 目录中运行下文命令。
+
+用 JPG、PNG、WebP 原稿拼出双面小册子。所有页面只在当前浏览器标签中处理。无需联网和账号，关闭前请导出 PDF。
+
+**指定启动语言。** 讲解装订时，可让接收方也用中文查看拼版。语言参数不会传递书页，交给打印店仍要导出 PDF。 在浏览器地址栏给文件名加 `?lang=zh-CN`（例如 `foliofold.html?lang=zh-CN`）或 `?lang=en`。不带参数时沿用原来的选择方式，打开后仍可切换。
+
+<a name="start-here"></a>
+
+## 先试一次
+
+直接打开单文件版 `foliofold.html`，或者将源码 ZIP 完整解压后打开 `index.html`。默认载入八页原创图形小册子《Shape Notes》。点击左右箭头查看两张纸的四个面，再点“导出 PDF”。选择“阅读校样”会生成八页按阅读顺序排列的 PDF。
+
+## 排自己的册子
+
+1. 点击“新建”清空示例，按阅读顺序拖入图片，或点“添加”。拖动缩略图可排序，手机也可以使用上移、下移按钮。选中页面即可旋转、删除或查看所在纸面。
+2. 设置纸张、装订、适配、页边距和折线标记。每张纸有正反两面，每面排两页。七页原稿会自动补一页空白；默认补在封底前，若最后一张不是封底可改为末尾补白。预览中缝不会印出。
+3. 导出 PDF。打印设置为**横向、实际尺寸、双面、沿短边翻转**，不要再次勾选打印机自己的小册子拼版。先试印一张确认方向，再把第一张放在最外层，依次套叠对折。
+
+快捷键：← / → 翻面，R 旋转选中页，Ctrl 或 Cmd + Z 撤销页面编辑。
+
+![四面拼版的实际 PDF 渲染图](docs/print.png)
+
+## 限制与开发
+
+最多 32 页。每张图片不超过 16 MiB、3200 万像素，单边不超过 16384 像素。最长边会缩至最多 2400 像素，透明底合成白色，采用 RGB JPEG 压缩。导出上限 128 MiB。内存较小的设备建议先缩小原图。本工具不直接导入 PDF，不保留可选中文字，也不处理专业印刷出血、爬移或 CMYK。
+
+Node 20+ 可运行 `npm test` 和 `node tools/inline.cjs foliofold.html`。应用没有第三方运行时依赖。
+
+[英文文档与浏览器测试](README.md) · [算法说明](docs/architecture.md) · [MIT](LICENSE)
+
+---
+
+接着逛　·　[FoldCrate](https://github.com/duyuuu2159/duyu-offline/tree/main/apps/foldcrate) — 纸盒展开　·　[26 款中文离线工具与游戏](https://github.com/duyuuu2159/duyuuu2159/blob/main/README.zh-CN.md#offline)

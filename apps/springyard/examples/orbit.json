@@ -1,0 +1,110 @@
+{
+  "format": "springyard",
+  "version": 1,
+  "name": "Rocket Rally",
+  "background": "orbit",
+  "duration": 2400,
+  "loop": "repeat",
+  "tracks": [
+    {
+      "id": "t1",
+      "asset": "rocket",
+      "name": "",
+      "visible": true,
+      "delay": 100,
+      "duration": 2000,
+      "stiffness": 165,
+      "damping": 10,
+      "mass": 1,
+      "from": {
+        "x": 226,
+        "y": 431,
+        "rotation": 10,
+        "scale": 53,
+        "opacity": 100
+      },
+      "to": {
+        "x": 516,
+        "y": 237,
+        "rotation": 46,
+        "scale": 98,
+        "opacity": 100
+      }
+    },
+    {
+      "id": "t2",
+      "asset": "stars",
+      "name": "",
+      "visible": true,
+      "delay": 390,
+      "duration": 1520,
+      "stiffness": 362,
+      "damping": 26,
+      "mass": 0.75,
+      "from": {
+        "x": 487,
+        "y": 230,
+        "rotation": -12,
+        "scale": 65,
+        "opacity": 0
+      },
+      "to": {
+        "x": 487,
+        "y": 230,
+        "rotation": 0,
+        "scale": 100,
+        "opacity": 100
+      }
+    },
+    {
+      "id": "t3",
+      "asset": "saturn",
+      "name": "",
+      "visible": true,
+      "delay": 160,
+      "duration": 1880,
+      "stiffness": 62,
+      "damping": 15,
+      "mass": 1.2,
+      "from": {
+        "x": 124,
+        "y": 58,
+        "rotation": 24,
+        "scale": 44,
+        "opacity": 30
+      },
+      "to": {
+        "x": 181,
+        "y": 147,
+        "rotation": -17,
+        "scale": 100,
+        "opacity": 100
+      }
+    },
+    {
+      "id": "t4",
+      "asset": "moon",
+      "name": "",
+      "visible": true,
+      "delay": 260,
+      "duration": 2070,
+      "stiffness": 165,
+      "damping": 10,
+      "mass": 1,
+      "from": {
+        "x": 916,
+        "y": 398,
+        "rotation": 66,
+        "scale": 70,
+        "opacity": 100
+      },
+      "to": {
+        "x": 820,
+        "y": 291,
+        "rotation": -17,
+        "scale": 96,
+        "opacity": 100
+      }
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+node_modules/
+dist/
+driftregatta.html
+*.tgz

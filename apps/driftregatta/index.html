@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>风帆小径 · Drift Regatta</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect fill='%23092f40' width='40' height='40' rx='10'/%3E%3Cpath fill='%23ff8753' d='M18 4V26H6Z'/%3E%3Cpath fill='%23fff1d1' d='M21 8L34 26H21ZM5 29H35L29 35H11Z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="src/harbor.css">
+  <script defer src="src/sea.js"></script>
+  <script defer src="src/art.js"></script>
+  <script defer src="src/game.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <svg width="45" height="45" viewBox="0 0 48 48" aria-hidden="true">
+        <circle fill="#103949" cx="24" cy="24" r="23"/>
+        <path fill="#ff8150" d="M23 5V29H8Q19 20 23 5Z"/>
+        <path fill="#fff6d8" d="M26 10Q31 21 40 29H26ZM7 32H41L35 37H13Z"/>
+        <path stroke="#82ced1" stroke-width="2" d="M16 40H32"/>
+      </svg>
+      <span>Drift <i>Regatta</i></span>
+    </div>
+    <nav aria-label="游戏菜单">
+      <button id="atlas" data-icon="map"><span data-t="atlas">海图册</span></button>
+      <button id="daily" data-icon="sun"><span data-t="daily">每日航线</span></button>
+      <button id="help" data-icon="help"><span data-t="help">玩法</span></button>
+      <button id="sound" aria-pressed="false"></button>
+      <button id="lang">EN</button>
+    </nav>
+  </header>
+  <main>
+    <section class="chart" aria-labelledby="heading">
+      <div class="map-border">
+        <div class="water">
+          <svg id="sea" viewBox="0 0 700 700" role="img" aria-labelledby="mapTitle mapDesc"></svg>
+          <div id="arrows"></div>
+        </div>
+      </div>
+      <p class="axis-x" aria-hidden="true"><b>A</b><b>B</b><b>C</b><b>D</b><b>E</b><b>F</b><b>G</b></p>
+      <p class="axis-y" aria-hidden="true"><b>1</b><b>2</b><b>3</b><b>4</b><b>5</b><b>6</b><b>7</b></p>
+      <i class="pin p1"></i><i class="pin p2"></i><i class="pin p3"></i><i class="pin p4"></i>
+    </section>
+    <div class="title">
+      <div class="folio">
+        <span id="number"></span>
+        <div class="step">
+          <button id="prev" data-icon="back"></button>
+          <button id="next" data-icon="forward"></button>
+        </div>
+      </div>
+      <h1 id="heading">初照</h1>
+    </div>
+    <section class="console" aria-labelledby="heading">
+      <div class="status">
+        <p id="message" role="status" aria-live="polite"></p>
+        <div id="replay" hidden>
+          <div class="transport">
+            <button id="stepBack" data-icon="back" aria-label="上一拍"></button>
+            <input id="frame" type="range" aria-label="回放" min="0" max="1" value="0">
+            <button id="stepNext" data-icon="forward" aria-label="下一拍"></button>
+            <span id="beat" aria-hidden="true"></span>
+          </div>
+          <p id="beatNote" role="status" aria-atomic="true"></p>
+        </div>
+      </div>
+      <div class="ledger">
+        <p><span data-icon="sail" data-t="boats">靠岸</span><strong id="home"></strong></p>
+        <p><span data-icon="star" data-t="stars">海星</span><strong id="stars"></strong></p>
+        <p><span data-icon="turn" data-t="turns">调整</span><strong id="turns"></strong></p>
+      </div>
+      <button id="launch" class="primary" data-icon="wind"><span data-t="sail">扬帆出发</span></button>
+      <div class="actions">
+        <button id="undo" data-icon="undo"><span data-t="undo">撤销</span></button>
+        <button id="reset" data-icon="reset"><span data-t="reset">重置</span></button>
+        <button id="hint" data-icon="bulb"><span data-t="hint">提示</span></button>
+      </div>
+      <div class="extras">
+        <button id="share" data-icon="share"><span data-t="code">航线码</span></button>
+        <button id="speed">1×</button>
+      </div>
+    </section>
+    <div class="art" aria-hidden="true"></div>
+  </main>
+  <dialog id="dialog" aria-labelledby="dialogTitle">
+    <div class="dialog-head"><h2 id="dialogTitle"></h2><button id="close" data-icon="close"></button></div>
+    <div id="contents"></div>
+  </dialog>
+  <noscript>This game needs JavaScript. 请启用 JavaScript 后打开本文件。</noscript>
+</body>
+</html>
